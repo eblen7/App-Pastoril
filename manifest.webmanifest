@@ -1,0 +1,15 @@
+{
+  "name": "Manejo pastoril",
+  "short_name": "Pastoril",
+  "description": "Planificación y seguimiento del manejo pastoril de ganado bovino.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#13171a",
+  "theme_color": "#13171a",
+  "orientation": "any",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "datos/iconos/pin-rodeo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

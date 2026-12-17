@@ -1,0 +1,35 @@
+/* Oscuro por defecto; claro de alto contraste para el sol del mediodía. */
+:root {
+  --fondo:        #13171a;
+  --panel:        #1c2225;
+  --panel-alto:   #232b2f;
+  --linea:        #2d3639;
+  --texto:        #e8efe9;
+  --suave:        #93a29a;
+  --acento:       #6fd0a0;
+  --rodeo:        #e07b3c;
+  --aguada:       #5fb4e0;
+  --callejon:     #e8c76a;
+  --alerta:       #e0953c;
+  --peligro:      #e06456;
+  --sombra:       0 6px 24px rgba(0,0,0,.45);
+  --radio:        10px;
+  color-scheme: dark;
+}
+[data-tema="claro"] {
+  --fondo:        #f2f5f2;
+  --panel:        #ffffff;
+  --panel-alto:   #e9eeea;
+  --linea:        #c9d3cc;
+  --texto:        #16201a;
+  --suave:        #4d5c53;
+  --acento:       #1d6b45;
+  --rodeo:        #b34f12;
+  --aguada:       #10607f;
+  --callejon:     #8a6a10;
+  --alerta:       #8a5a00;
+  --peligro:      #9b2c1f;
+  --sombra:       0 6px 20px rgba(20,40,30,.18);
+  color-scheme: light;
+}
+@media (prefers-contrast: more) { :root { --linea: #4a5a52; } }

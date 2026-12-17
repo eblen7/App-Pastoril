@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13171a">
+<title>Manejo pastoril</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="datos/iconos/pin-rodeo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/tema.css">
+<link rel="stylesheet" href="css/componentes.css">
+</head>
+<body>
+
+<div id="ingreso" class="ingreso oculto"></div>
+
+<div id="app" class="oculto">
+  <header class="barra">
+    <span class="marca">Manejo pastoril</span>
+    <select id="sel-establecimiento" aria-label="Establecimiento"></select>
+    <button id="btn-establecimiento" class="btn chico" type="button" title="Editar el establecimiento">⚙</button>
+    <span class="crece"></span>
+    <span id="estado-conexion" class="estado"><span class="punto"></span><span>…</span></span>
+    <button id="btn-vista" class="btn chico" type="button" title="Mapa o lista">☰</button>
+    <button id="btn-tema" class="btn chico" type="button" title="Modo claro u oscuro">☀</button>
+    <button id="btn-salir" class="btn chico" type="button" title="Cerrar sesión">Salir</button>
+  </header>
+
+  <main class="cuerpo">
+    <div class="envoltorio-mapa">
+      <div id="mapa"></div>
+      <div class="sobre-mapa">
+        <button id="btn-nuevo-lote"     class="btn chico" type="button">+ Lote</button>
+        <button id="btn-nueva-parcela"  class="btn chico" type="button">+ Parcela</button>
+        <button id="btn-nueva-aguada"   class="btn chico" type="button">+ Aguada</button>
+        <button id="btn-nuevo-callejon" class="btn chico" type="button">+ Callejón</button>
+        <button id="btn-nuevo-rodeo"    class="btn chico" type="button">+ Rodeo</button>
+        <button id="btn-importar"       class="btn chico" type="button">Importar</button>
+        <button id="btn-base"           class="btn chico" type="button" title="Cambiar capa base">Capa</button>
+        <button id="btn-aqui"           class="btn chico" type="button" title="Detectar la parcela donde estoy">Estoy acá</button>
+      </div>
+    </div>
+    <aside id="panel" class="panel"></aside>
+  </main>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
