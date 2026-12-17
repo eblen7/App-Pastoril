@@ -1,7 +1,7 @@
 // Arranque y pegamento entre las piezas.
 
 import L from 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/+esm';
-import { CONFIGURADO } from './config.js';
+import { CONFIGURADO, problemaConfiguracion } from './config.js';
 import { auth } from './core/auth.js';
 import { almacen } from './core/almacen.js';
 import { sync, nuevoId } from './core/sync.js';
@@ -27,11 +27,14 @@ async function arrancar() {
   tema(localStorage.getItem('tema') || 'oscuro');
 
   if (!CONFIGURADO) {
+    const motivo = problemaConfiguracion();
     $('#ingreso').classList.remove('oculto');
-    $('#ingreso').innerHTML =
-      '<form><h1>Falta configurar Supabase</h1>' +
-      '<p class="detalle">Completá <code>js/config.js</code> con la URL y la clave anónima de tu proyecto. ' +
-      'El paso a paso está en <code>docs/configurar-supabase.md</code>.</p></form>';
+    vaciar($('#ingreso'));
+    $('#ingreso').append(el('form', {}, [
+      el('h1', { texto: 'Falta configurar Supabase' }),
+      el('p', { clase: 'detalle', texto: motivo }),
+      el('p', { clase: 'detalle', texto: 'El paso a paso está en docs/puesta-en-marcha.md.' }),
+    ]));
     return;
   }
 
@@ -72,9 +75,20 @@ function mostrarIngreso() {
     el('button', { clase: 'btn chico', type: 'button', texto: 'Crear una cuenta', style: 'margin-top:10px',
       onclick: async () => {
         if (!email.value || !clave.value) { error.textContent = 'Completá correo y contraseña.'; return; }
+        error.textContent = 'Creando la cuenta…';
         try {
-          await auth.registrar(email.value.trim(), clave.value);
-          error.textContent = 'Cuenta creada. Si tu proyecto pide confirmación, revisá el correo.';
+          const correo = email.value.trim();
+          const datos = await auth.registrar(correo, clave.value);
+          // signUp devuelve sesión solo si el proyecto NO pide confirmación.
+          // Si la devuelve, onAuthStateChange ya abre la app; si no, hay que
+          // decirle al usuario exactamente qué le falta hacer.
+          if (datos?.session) {
+            error.textContent = 'Cuenta creada. Entrando…';
+          } else {
+            error.textContent =
+              `Cuenta creada. Tu proyecto pide confirmación: te mandamos un correo a ${correo}. ` +
+              'Abrilo, tocá el enlace y después ingresá acá con esos mismos datos.';
+          }
         } catch (err) { error.textContent = traducirError(err); }
       } }),
   ]);
@@ -83,6 +97,11 @@ function mostrarIngreso() {
 
 function traducirError(err) {
   const m = String(err?.message || err);
+  if (m.includes('not confirmed') || m.includes('email_not_confirmed')) {
+    return 'La cuenta existe pero el correo no está confirmado. Abrí el correo ' +
+           'de confirmación, o desactivá "Confirm email" en Supabase y confirmá ' +
+           'esta cuenta (está en docs/puesta-en-marcha.md).';
+  }
   if (m.includes('Invalid login')) return 'Correo o contraseña incorrectos.';
   if (m.includes('already registered')) return 'Ese correo ya tiene cuenta.';
   if (m.includes('Password should be')) return 'La contraseña es demasiado corta.';
