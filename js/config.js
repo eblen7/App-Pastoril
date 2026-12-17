@@ -10,7 +10,7 @@
 // La que NUNCA va acá es la clave secreta (sb_secret_ o service_role): esa
 // saltea todas las políticas de seguridad.
 
-export const SUPABASE_URL = 'https://ktxuygzzrhodsyzbbfbn.supabase.co/rest/v1/';
+export const SUPABASE_URL = 'https://ktxuygzzrhodsyzbbfbn.supabase.co';
 export const SUPABASE_CLAVE = 'sb_publishable_R1RtaoG5aFGGLMNk1pOU2g_gvuUY2oX';
 
 // Versión del catálogo en caché. Subila si cambiás 03-catalogo.sql para que
